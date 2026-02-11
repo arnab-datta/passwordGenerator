@@ -38,9 +38,11 @@ function App() {
 
   return (
     <>
-      <div className="w-full max-w-md mx-auto shadow-md rounded-lg px-4 py-3 my-8 bg-gray-800 text-orange-500 ">
+      {/* <div className="w-full max-w-md mx-auto shadow-md rounded-lg px-4 py-3 my-8 bg-gray-800 text-orange-500 "> */}
+      <div className="w-full sm:max-w-md mx-auto shadow-md rounded-lg px-3 sm:px-4 py-4 my-6 bg-gray-800 text-orange-500">
         <h1 className="text-white text-center my-3">Password generator</h1>
-        <div className="flex shadow rounded-lg overflow-hidden mb-4">
+        {/* <div className="flex shadow rounded-lg overflow-hidden mb-4"> */}
+        <div className="flex flex-col sm:flex-row shadow rounded-lg overflow-hidden mb-4">
           <input
             type="text"
             value={password}
@@ -51,14 +53,17 @@ function App() {
             ref={passwordRef}
           />
           <button
-            className="outline-none bg-blue-700 text-white px-3 py-0.5 shrink-0"
+            // className="outline-none bg-blue-700 text-white px-3 py-0.5 shrink-0"
+            className="outline-none bg-blue-700 text-white px-3 py-2 sm:py-0.5 sm:w-auto w-full shrink-0"
             onClick={copyPasswordToClipboard}
           >
             copy
           </button>
         </div>
-        <div className="flex text-sm gap-x-2">
-          <div className="flex items-center gap-x-1">
+        {/* <div className="flex text-sm gap-x-2"> */}
+        <div className="flex flex-col sm:flex-row sm:flex-wrap text-sm gap-3">
+          {/* <div className="flex items-center gap-x-1"> */}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-x-2 w-full sm:w-auto">
             <input
               type="range"
               min={6}
@@ -67,13 +72,15 @@ function App() {
               onChange={(e) => {
                 setLength(e.target.value);
               }}
-              className="cursor-pointer"
+              // className="cursor-pointer"
+              className="cursor-pointer w-full sm:w-auto"
               name="rangpick"
               id="rangpick"
             />
             <label htmlFor="rangpick">Length : {length}</label>
           </div>
-          <div className="flex items-center gap-x-1">
+          {/* <div className="flex items-center gap-x-1"> */}
+          <div className="flex items-center gap-x-2">
             <input
               type="checkbox"
               defaultChecked={numberAllowed}
@@ -86,7 +93,8 @@ function App() {
             />
             <label htmlFor="numberInput">Numbers</label>
           </div>
-          <div className="flex items-center gap-x-1">
+          {/* <div className="flex items-center gap-x-1"> */}
+          <div className="flex items-center gap-x-2">
             <input
               type="checkbox"
               defaultChecked={charAllowed}
@@ -97,7 +105,7 @@ function App() {
               name="charInput"
               id="charInput"
             />
-            <label htmlFor="charInput">Characters</label>
+            <label htmlFor="charInput">Special Characters</label>
           </div>
         </div>
       </div>
